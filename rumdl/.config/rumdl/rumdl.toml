@@ -1,0 +1,46 @@
+[global]
+flavor = "pandoc"
+disable = ["MD033", "MD041"]
+
+# Full set of rules:
+# https://rumdl.dev/rules/#rule-categories
+
+# Unordered list indentation
+[MD007]
+indent = 2
+
+# Unordered list style
+[MD004]
+style = "dash"
+
+# Line length
+[MD013]
+line-length = 72
+reflow = true
+reflow-mode = "normalize"
+reflow-sentence-double-space = true
+code-blocks = false
+tables = false
+headings = false
+
+# Use consistent numbers for ordered lists
+[MD029]
+style = "ordered"
+
+# Code block style
+[MD046]
+style = "fenced"
+
+# Code fence style
+[MD048]
+style = "backtick"
+
+# Table formatting
+[MD060]
+enabled = true
+style = "aligned"
+column-align = "auto"
+
+# Don't squeeze double spaces.
+[MD064]
+allow-sentence-double-space = true

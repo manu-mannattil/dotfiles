@@ -442,6 +442,11 @@ __install_rofi() {
     install "rofi/.config/rofi"
 }
 
+# :target: rumdl - rumdl configuration
+__install_rumdl() {
+    install "rumdl/.config/rumdl"
+}
+
 # :target: ssh - SSH config
 __install_ssh() {
     install --copy "ssh/.ssh/config"

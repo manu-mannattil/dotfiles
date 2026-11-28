@@ -85,6 +85,8 @@ PROGRAMS=(
   gdown
   # compress and optimize SVGs
   scour
+  # markdown linter and formatter
+  rumdl
 )
 
 install_pipx_programs() {
