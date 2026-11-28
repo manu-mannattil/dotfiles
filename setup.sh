@@ -392,6 +392,11 @@ __install_notmuch() {
     mkdir -vp "$HOME/.cache/mutt/notmuch/"{cur,new,tmp}
 }
 
+# :target: pandoc - pandoc configuration
+__install_pandoc() {
+    install "pandoc/.local/share/pandoc"
+}
+
 # :target: parallel - GNU parallel configuration
 __install_parallel() {
     install "parallel/.parallel/config"

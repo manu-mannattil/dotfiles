@@ -1,0 +1,1 @@
+Pandoc's default templates can be obtained via pandoc -D, e.g., pandoc -D latex
