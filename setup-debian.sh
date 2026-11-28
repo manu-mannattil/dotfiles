@@ -188,6 +188,7 @@ PACKAGES=(
   testdisk # Partition scanner and disk recovery tool, and PhotoRec file recovery tool
 
   # Fonts and font utilities
+  font-manager # font manager and viewer
   fonts-font-awesome # iconic font designed for use with Twitter Bootstrap
   fonttools # Converts OpenType and TrueType fonts to and from XML (Executables)
   gsfonts # Fonts for the Ghostscript interpreter(s)

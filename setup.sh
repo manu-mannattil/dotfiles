@@ -267,7 +267,7 @@ __install_firefox() {
 
 # :target: fontconfig - fontconfig configuration
 __install_fontconfig() {
-    install "fontconfig/.config/fontconfig"
+    install "fontconfig/.config/fontconfig/fonts.conf"
 }
 
 __install_gimp() {
