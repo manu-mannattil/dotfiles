@@ -377,5 +377,8 @@ user_pref("browser.download.manager.addToRecentDocs", false);
 user_pref("browser.nova.enabled", false);
 user_pref("pdfjs.enableNova", false);
 
+// Show the full URL when performing searches on search engines.
+user_pref("browser.urlbar.showSearchTerms.enabled", false);
+
 // Internal custom pref to ensure that we've reach the end without syntax errors.
 user_pref("_user.js.parrot", "SUCCESS: Firefox is not dead, he's, he's restin'!");
