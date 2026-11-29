@@ -1,0 +1,81 @@
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+personality = "none"
+model_verbosity = "low"
+
+# Reasoning visibility
+model_reasoning_summary = "detailed"
+hide_agent_reasoning = false
+show_raw_agent_reasoning = true
+
+# Prohibit sandbox escalation
+approval_policy = "never"
+default_permissions = "local_project"
+
+# Disable login shell
+allow_login_shell = false
+
+# Transparency instructions
+developer_instructions = """
+Before executing any local shell command, display its exact
+command and working directory.
+
+Do not display command output, stdout, or stderr in the
+conversation unless explicitly requested.
+
+Report command failures concisely.
+
+Do not suppress command output at the shell level.
+Retain access to command results for analysis.
+"""
+
+# Read-only access to required runtime files and skills
+[permissions.local_project.filesystem]
+":minimal" = "read"
+"~/.agents" = "write"
+"~/.codex" = "write"
+
+# Read/write access to the active workspace
+[permissions.local_project.filesystem.":workspace_roots"]
+"." = "write"
+".agents" = "write"
+".codex" = "write"
+
+# Disable all MCP servers
+# An MCP server (Model Context Protocol server) is a program that gives
+# AI applications such as Codex access to additional tools, data
+# sources, and external services through a standardized interface.
+[mcp_servers]
+
+# Disable additional access mechanisms
+[features]
+apps = false
+hooks = false
+memories = false
+plugins = false
+remote_plugin = false
+shell_snapshot = false
+skill_mcp_dependency_install = false
+
+# Limit environment variable inheritance
+[shell_environment_policy]
+inherit = "core"
+ignore_default_excludes = false
+
+# Disable optional analytics
+[analytics]
+enabled = false
+
+[otel]
+exporter = "none"
+metrics_exporter = "none"
+trace_exporter = "none"
+log_user_prompt = false
+
+# Terminal output visibility
+[tui]
+raw_output_mode = false
+
+# No feedback to OpenAI
+[feedback]
+enabled = false

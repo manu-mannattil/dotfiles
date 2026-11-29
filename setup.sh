@@ -169,6 +169,11 @@ __install_conda() {
     install "conda/.condarc"
 }
 
+# :target: codex - Codex configuration
+__install_codex() {
+    install --copy "codex/.codex/config.toml"
+}
+
 # :target: curl - cURL cli configuration
 __install_curl() {
     install "curl/.curlrc"
