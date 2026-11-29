@@ -1,9 +1,12 @@
+# Full set of rules: https://rumdl.dev/rules
+
 [global]
 flavor = "pandoc"
-disable = ["MD033", "MD041"]
-
-# Full set of rules:
-# https://rumdl.dev/rules/#rule-categories
+# MD025 - Don't allow multiple top-level headings in the same document
+# MD033 - Don't allow inline HTML
+# MD041 - First line in a file should be a top-level heading
+disable = ["MD025", "MD033", "MD041"]
+cache-dir = "~/.cache/rumdl"
 
 # Unordered list indentation
 [MD007]

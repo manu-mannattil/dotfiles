@@ -52,7 +52,7 @@ a.out
 # Libreoffice
 .~lock.*
 
-# Garbage.
+# Garbage
 .DocumentRevisions-V100
 .DS_Store
 ehthumbs.db
@@ -62,3 +62,6 @@ Thumbs.db
 .Trashes
 __MACOSX
 Trash-*
+
+# rumdl (Markdown formatter) cache
+.rumdl_cache
