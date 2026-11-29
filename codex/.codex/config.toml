@@ -1,53 +1,89 @@
+# Reference: https://learn.chatgpt.com/docs/config-file/config-reference
+
+# Model and response style
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 personality = "none"
 model_verbosity = "low"
 
-# Reasoning visibility
+# Reasoning visibility (subject to model support)
 model_reasoning_summary = "detailed"
 hide_agent_reasoning = false
 show_raw_agent_reasoning = true
 
-# Prohibit sandbox escalation
+# Permissions and external access
+default_permissions = "workspace-only"
 approval_policy = "never"
-default_permissions = "local_project"
-
-# Disable login shell
 allow_login_shell = false
+# Hosted search through the OpenAI-maintained index
+web_search = "cached"
 
-# Transparency instructions
+# Store cached authentication credentials in CODEX_HOME/auth.json
+cli_auth_credentials_store = "file"
+
+# Behavioral instructions (not enforced by the sandbox)
 developer_instructions = """
 Before executing any local shell command, display its exact
-command and working directory.
+command and working directory. Do not put secrets in commands.
 
-Do not display command output, stdout, or stderr in the
-conversation unless explicitly requested.
+Before modifying files through other tools, identify the files
+or directories to be modified.
 
-Report command failures concisely.
+Do not reproduce command output, stdout, or stderr in assistant
+messages unless explicitly requested. Report failures concisely.
 
-Do not suppress command output at the shell level.
-Retain access to command results for analysis.
+Do not discard command output merely to reduce conversation
+verbosity. Retain access to command results for analysis.
+
+Avoid reading, printing, or transmitting credentials,
+authentication tokens, and unrelated personal information.
+
+Do not perform destructive or irreversible operations without
+explicit user authorization.
 """
 
-# Read-only access to required runtime files and skills
-[permissions.local_project.filesystem]
+# Inherit standard workspace safeguards
+[permissions.workspace-only]
+extends = ":workspace"
+
+[permissions.workspace-only.filesystem]
+":root" = "deny"
 ":minimal" = "read"
-"~/.agents" = "write"
-"~/.codex" = "write"
+"~/.codex/" = "read"
+"~/.agents/skills" = "write"
 
-# Read/write access to the active workspace
-[permissions.local_project.filesystem.":workspace_roots"]
-"." = "write"
-".agents" = "write"
-".codex" = "write"
+# Block network access for sandboxed commands
+[permissions.workspace-only.network]
+enabled = false
 
-# Disable all MCP servers
-# An MCP server (Model Context Protocol server) is a program that gives
-# AI applications such as Codex access to additional tools, data
-# sources, and external services through a standardized interface.
+# TUI options
+[tui]
+raw_output_mode = false
+vim_mode_default = true
+
+# Keybindings
+[tui.keymap.composer]
+submit = ["enter"]
+queue = ["alt-enter"]
+
+# No MCP servers defined in this configuration layer
 [mcp_servers]
 
-# Disable additional access mechanisms
+# Limit environment variable inheritance
+[shell_environment_policy]
+inherit = "core"
+ignore_default_excludes = false
+
+[shell_environment_policy.filters]
+"*PASSWORD*" = "exclude"
+"*PASSWD*" = "exclude"
+"*CREDENTIAL*" = "exclude"
+"SSH_AUTH_SOCK" = "exclude"
+"AWS_*" = "exclude"
+"AZURE_*" = "exclude"
+"GOOGLE_*" = "exclude"
+
+# Disable optional integrations and execution mechanisms
 [features]
 apps = false
 hooks = false
@@ -57,12 +93,10 @@ remote_plugin = false
 shell_snapshot = false
 skill_mcp_dependency_install = false
 
-# Limit environment variable inheritance
-[shell_environment_policy]
-inherit = "core"
-ignore_default_excludes = false
+# Disable optional telemetry and feedback
+[feedback]
+enabled = false
 
-# Disable optional analytics
 [analytics]
 enabled = false
 
@@ -72,10 +106,29 @@ metrics_exporter = "none"
 trace_exporter = "none"
 log_user_prompt = false
 
-# Terminal output visibility
-[tui]
-raw_output_mode = false
-
-# No feedback to OpenAI
-[feedback]
+[[skills.config]]
+name = "skill-creator"
+enabled = true
+# Disable some built-in skills
+[[skills.config]]
+name = "imagegen"
 enabled = false
+[[skills.config]]
+name = "openai-docs"
+enabled = false
+[[skills.config]]
+name = "plugin-creator"
+enabled = false
+[[skills.config]]
+name = "review-agent"
+enabled = false
+[[skills.config]]
+name = "skill-installer"
+enabled = false
+[[skills.config]]
+name = "create-statusline"
+enabled = false
+
+# Optional: disable history.jsonl persistence (not all session storage)
+# [history]
+# persistence = "none"

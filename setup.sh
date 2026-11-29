@@ -114,7 +114,7 @@ install() {
 
 # :target: agents - agent skills
 __install_agents() {
-    install "agents/.agents"
+    install "agents/.agents/skills"
 }
 
 # :target: alacritty - terminal emulator
