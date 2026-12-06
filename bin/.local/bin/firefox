@@ -23,6 +23,9 @@ case "$1" in
             set -- --private-window "$@"
         fi
         ;;
+    --search)
+        # noop; use the default profile
+        ;;
     -*) exec /usr/bin/firefox "$@" ;;
 esac
 
