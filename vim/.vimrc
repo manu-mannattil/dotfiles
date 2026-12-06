@@ -594,6 +594,14 @@ noremap ,d g;
 " Change to the `alternate' file using backspace.
 nnoremap <BS> <C-^>
 
+" gx on visually highlighted text opens Firefox web search.
+function! FirefoxWebSearch() abort
+    let text = join(getregion(getpos('v'), getpos('.'),
+                \ {'type': mode()}), ' ')
+    call job_start(['firefox', '--search', text])
+endfunction
+xnoremap <silent> gx <Cmd>call FirefoxWebSearch()<CR><Esc>
+
 " Buffer navigation tricks {{{2
 " -----------------------------
 
