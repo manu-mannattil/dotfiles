@@ -554,8 +554,8 @@ nnoremap <C-K> <C-W>k
 nnoremap <C-L> <C-W>l
 
 " Reselect the visual area after changing indent in visual mode.
-vnoremap < <gv
-vnoremap > >gv
+xnoremap < <gv
+xnoremap > >gv
 
 " Center next/previous search results.
 nnoremap n nzz
@@ -581,11 +581,11 @@ inoremap <C-U> <C-G>u<C-U>
 inoremap <C-L> <C-G>u<ESC>[s1z=`]a<C-G>u
 
 " Emacs-like mapping to evaluate visually selected region as Vim script.
-vnoremap <C-X><C-E> <ESC>:@*<CR>
+xnoremap <C-X><C-E> <ESC>:@*<CR>
 
 " Search for visually selected text using / in visual mode.  While doing so do
 " (almost) non-regex searches.
-vnoremap / <ESC>/\V<C-R>*<CR>
+xnoremap / <ESC>/\V<C-R>*<CR>
 
 " Move around the changelist with ,d (backwards) and ,u (forwards).
 noremap ,u g,
