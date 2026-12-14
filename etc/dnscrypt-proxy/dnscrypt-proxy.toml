@@ -5,6 +5,8 @@ server_names = [
     'adguard-dns-family-doh-ipv6'
 ]
 
+cloaking_rules = 'cloaking-rules.txt'
+
 [query_log]
   file = '/var/log/dnscrypt-proxy/query.log'
 

@@ -375,6 +375,7 @@ if &ft == "tex"
   iabbrev <buffer> Ampere Amp\`{e}re
   iabbrev <buffer> Amperian Amp\`{e}rian
   iabbrev <buffer> Benard B\'{e}nard
+  iabbrev <buffer> Caratheodory Carath\'{e}odory
   iabbrev <buffer> Erdos Erd\H{o}s
   iabbrev <buffer> Francois Fran\c{c}ois
   iabbrev <buffer> Godel G\"{o}del
@@ -391,12 +392,13 @@ else
   iabbrev <buffer> Ampere Ampère
   iabbrev <buffer> Amperian Ampèrian
   iabbrev <buffer> Benard Bénard
+  iabbrev <buffer> Caratheodory Carathéodory
   iabbrev <buffer> Erdos Erdős
   iabbrev <buffer> Francois François
   iabbrev <buffer> Godel Gödel
   iabbrev <buffer> Kieslowski Kieślowski
   iabbrev <buffer> Lame Lamé
-  iabbrev <buffer> Larche Larché
+  iabbrev <buffer> Larche Larché
   iabbrev <buffer> Lopital l'Hôpital
   iabbrev <buffer> Mobius Möbius
   iabbrev <buffer> Poincare Poincaré

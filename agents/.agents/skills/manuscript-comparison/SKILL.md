@@ -349,9 +349,9 @@ Retain the original extraction. Create a separate normalized copy for
 text alignment. Normalize only verified nonsemantic layout differences,
 such as line wrapping and discretionary hyphens. Do not globally remove
 punctuation, case, signs, accents, whitespace in identifiers, or
-mathematical distinctions. Do not use compatibility normalization
-(e.g., NFKC) on mathematical content. Use OCR only as a fallback when
-direct extraction or visual reading is insufficient. Treat OCR results,
+mathematical distinctions. Do not use compatibility normalization (e.g.,
+NFKC) on mathematical content. Use OCR only as a fallback when direct
+extraction or visual reading is insufficient. Treat OCR results,
 especially mathematics, as uncertain until checked against the rendered
 pages.
 
@@ -499,18 +499,30 @@ For major revisions, summarize the changed sections and their scientific
 impact in the summary, while retaining individual findings in the full
 log.
 
-Use a table for concise entries. Use individual expanded entries for
-long mathematical expressions or complex visual discrepancies. Preserve
-notation faithfully; use ASCII LaTeX with `$...$` for inline math and
-fenced LaTeX blocks with `\begin{equation}` and `\end{equation}` for
-longer equations. Do not present an inferred LaTeX command as original
-source code unless the source was supplied and inspected.
+Use subsections to list the individual differences.  When directly
+quoting from Version A and Version B, use preformatted text using
+backticks.  Preserve notation faithfully; use ASCII LaTeX with `$...$`
+for inline math and fenced LaTeX blocks with `\begin{equation}` and
+`\end{equation}` for longer equations. Do not present an inferred LaTeX
+command as original source code unless the source was supplied and
+inspected.
 
-Illustrative example (not a finding from the supplied files):
+Illustrative example of a Markdown report (not a finding from the
+supplied files):
 
-| ID   | Severity | Location (A / B)                      | Version A      | Version B | Explanation and action                                                                                                                   |
-| ---- | -------- | ------------------------------------- | -------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| D001 | Major    | PDF p. 3, Eq.  (4) / PDF p. 5, Eq.  (6) | `$\mathbf{k}$` | `$k$`     | Substitution: boldface changed to nonbold.  This may alter vector notation.  Intent is unknown; in proof mode, verify or restore boldface.  |
+```text
+## D001 -- Major
+
+**Version A:** p. 3, Eq. (4) `$\mathbf{k}`\
+**Version B:** p. 5, Eq. (6) `$k$`\
+**Details**: Substitution: boldface changed to nonbold.  This may alter vector notation.  Intent is unknown; in proof mode, verify or restore boldface.
+
+## D002 -- Minor
+
+**Version A:** p. 3, `In summary,`\
+**Version B:** p. 5, `In conclusion,`\
+**Details**: Substitution: the word "summary" changed to "conclusion".  Meaning preserved.
+```
 
 ### 3. Systematic and informational changes
 
