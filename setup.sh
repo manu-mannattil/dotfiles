@@ -460,6 +460,11 @@ __install_ssh() {
     mkdir -vp "$HOME/.ssh/controlmasters"
 }
 
+# :target: steam - SSH config
+__install_steam() {
+    install --copy "steam/.steam/steam/steam_dev.cfg"
+}
+
 # :target: terminfo - terminfo files for less-known terminals
 __install_terminfo() {
     install "terminfo/.terminfo"
